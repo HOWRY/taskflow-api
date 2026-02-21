@@ -1,0 +1,35 @@
+{
+  "allowedTools": [
+    "Read",
+    "Write(src/**)",
+    "Write(tests/**)",
+    "Write(CLAUDE.md)",
+    "Bash(pytest*)",
+    "Bash(ruff*)",
+    "Bash(black*)",
+    "Bash(git add*)",
+    "Bash(git commit*)",
+    "Bash(git status)",
+    "Bash(git diff*)",
+    "Bash(git log*)"
+  ],
+  "denyTools": [
+    "Write(.env*)",
+    "Write(docker-compose*)",
+    "Bash(git push*)",
+    "Bash(docker*)"
+  ],
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write(src/**/*.py)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "ruff check $file --fix --quiet && black $file --quiet"
+          }
+        ]
+      }
+    ]
+  }
+}
